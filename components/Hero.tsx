@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Search, ArrowDown } from 'lucide-react';
+import { Search, Sparkles, BookOpen, HelpCircle } from 'lucide-react';
+import { DotPattern } from '@/components/ui/dot-pattern';
 import { Button } from '@/components/ui/button';
 
 export interface HeroProps {
@@ -12,77 +13,144 @@ export interface HeroProps {
 export const Hero = ({ className }: HeroProps) => {
   const handleScroll = (id: string) => {
     const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (element) element.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section className={`relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden ${className || ''}`}>
-      {/* Background Gradients */}
-      <div className="absolute top-0 inset-x-0 h-[500px] pointer-events-none -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-100/40 rounded-full blur-3xl opacity-50" />
-        <div className="absolute top-40 left-1/4 w-[500px] h-[300px] bg-indigo-100/40 rounded-full blur-3xl opacity-50" />
+    <section className={`relative pt-32 pb-20 lg:pt-48 lg:pb-40 overflow-hidden bg-white dark:bg-[#0a1a1a] ${className || ''}`}>
+      {/* Dot pattern */}
+      {/* Floating Decorative Elements (Student Vibes) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
+        <motion.div
+          animate={{ y: [0, -20, 0], rotate: [5, 15, 5] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/4 left-[10%] w-16 h-16 md:w-24 md:h-24 opacity-20 md:opacity-40"
+        >
+          <div className="w-full h-full bg-vibe-amber rounded-3xl rotate-12 flex items-center justify-center shadow-lg border-4 border-white dark:border-slate-800">
+            <Sparkles className="w-1/2 h-1/2 text-amber-700 dark:text-amber-300" />
+          </div>
+        </motion.div>
+
+        <motion.div
+          animate={{ y: [0, 20, 0], rotate: [-5, -15, -5] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute bottom-1/4 right-[8%] w-20 h-20 md:w-32 md:h-32 opacity-20 md:opacity-40"
+        >
+          <div className="w-full h-full bg-vibe-pink rounded-[2.5rem] -rotate-6 flex items-center justify-center shadow-lg border-4 border-white dark:border-slate-800">
+            <BookOpen className="w-1/2 h-1/2 text-pink-700 dark:text-pink-300" />
+          </div>
+        </motion.div>
+
+        <motion.div
+           animate={{ scale: [1, 1.1, 1], x: [0, 10, 0] }}
+           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+           className="absolute top-1/3 right-[12%] hidden lg:block"
+        >
+          <div className="bg-vibe-sky/20 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-vibe-sky/40 rotate-12 shadow-sm">
+             <span className="text-vibe-sky font-black text-sm uppercase tracking-tighter">Community First 🚀</span>
+          </div>
+        </motion.div>
+
+        <motion.div
+           animate={{ rotate: [-10, 10, -10] }}
+           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+           className="absolute bottom-1/3 left-[15%] hidden lg:block"
+        >
+          <div className="bg-vibe-lime/20 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-vibe-lime/40 -rotate-12 shadow-sm">
+             <span className="text-vibe-lime font-black text-sm uppercase tracking-tighter">Ask Anything! 💡</span>
+          </div>
+        </motion.div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
+        
+        {/* Pill badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 inline-flex items-center gap-2 bg-vibe-amber/10 dark:bg-vibe-amber/20 border-2 border-vibe-amber/30 text-amber-800 dark:text-amber-300 px-6 py-2 rounded-full text-sm font-black shadow-sm"
+        >
+          <Sparkles className="w-4 h-4 fill-vibe-amber" strokeWidth={3} />
+          THE ULTIMATE STUDENT HUB
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="max-w-4xl"
         >
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
-            The Internet of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Answers.</span>
+          <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-slate-900 dark:text-white mb-8 leading-[0.95]">
+            <span className="inline-block hover:scale-105 transition-transform cursor-default">Don't</span>{' '}
+            <span className="text-vibe-pink relative">
+               Just
+               <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 100 10" preserveAspectRatio="none">
+                 <path d="M0 5 Q 25 0, 50 5 T 100 5" fill="none" stroke="currentColor" strokeWidth="4" />
+               </svg>
+            </span>{' '}
+            <span className="inline-block hover:-rotate-1 transition-transform cursor-default text-primary">Wonder.</span>
+            <br />
+            <span className="bg-vibe-amber text-slate-900 px-4 py-1 -rotate-2 inline-block rounded-2xl shadow-lg mt-4">
+              Get Answers.
+            </span>
           </h1>
-          <p className="text-xl md:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-            A platform where knowledge is free and abundant. Exchange ideas, connect with peers, and find the answers you need.
+
+          <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-12 max-w-2xl mx-auto leading-tight font-bold">
+            A messy, fun, and fast community for curious minds. 
+            No logins required to explore the wisdom of the troops! ✨
           </p>
 
-          {/* Search Bar container */}
-          <motion.div 
-            className="w-full max-w-3xl mx-auto bg-white p-2 md:p-3 rounded-full shadow-2xl shadow-indigo-100/50 flex flex-col md:flex-row items-center gap-2 border border-slate-100 mb-12"
-            initial={{ opacity: 0, scale: 0.95 }}
+          {/* Search Bar - More Pop! */}
+          <motion.div
+            className="w-full max-w-2xl mx-auto mb-12"
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
           >
-            <div className="flex-1 flex items-center w-full px-4 h-12 md:h-14 bg-slate-50/50 rounded-full border border-slate-100/50 focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-200 transition-all">
-              <Search className="w-6 h-6 text-slate-400 mr-3" />
-              <input 
-                type="text" 
-                placeholder="Maybe your question is already answered, find out or search blog"
-                className="w-full h-full bg-transparent outline-none text-slate-700 placeholder:text-slate-400 text-sm md:text-base font-medium"
-              />
+            <div className="relative group">
+              <div className="absolute -inset-2 bg-gradient-to-r from-vibe-pink via-vibe-amber to-vibe-sky rounded-3xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
+              <div className="relative flex items-center bg-white dark:bg-slate-900/90 rounded-3xl border-4 border-[#116466]/20 dark:border-primary/30 p-2 shadow-2xl">
+                <Search className="absolute left-6 w-6 h-6 text-slate-400 dark:text-slate-500" strokeWidth={3} />
+                <input
+                  type="text"
+                  placeholder="Ask the monkeys anything..."
+                  className="w-full pl-14 pr-4 py-4 bg-transparent outline-none text-slate-950 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-lg font-bold rounded-2xl md:min-w-[400px]"
+                />
+                <Button className="rounded-2xl px-8 py-3 h-14 bg-primary hover:bg-primary/90 text-white text-lg font-black transition-all shrink-0 shadow-lg hover:translate-y-[-2px] hover:shadow-primary/40 active:translate-y-0">
+                  Search
+                </Button>
+              </div>
             </div>
-            <Button className="w-full md:w-auto h-12 md:h-14 px-8 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-lg transition-all shadow-lg shadow-indigo-200" size="lg">
-              Search
-            </Button>
           </motion.div>
 
-          <motion.div 
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
+          {/* CTA row - Playful Tags */}
+          <motion.div
+            className="flex flex-wrap items-center justify-center gap-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
           >
-            <Button 
-              variant="outline" 
-              className="rounded-full px-8 h-14 border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold group flex items-center gap-2"
+             <span className="text-sm font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest mr-2">Quick Access:</span>
+            <button
               onClick={() => handleScroll('questions')}
+              className="px-6 py-2.5 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-black border-4 border-vibe-amber shadow-[4px_4px_0px_#f59e0b] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#f59e0b] transition-all"
             >
-              Explore Questions
-              <ArrowDown className="w-4 h-4 text-slate-400 group-hover:translate-y-1 transition-transform" />
-            </Button>
-            <Button 
-              variant="outline" 
-              className="rounded-full px-8 h-14 border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold group flex items-center gap-2"
+              🚀 Latest Taps
+            </button>
+            <button
               onClick={() => handleScroll('blogs')}
+              className="px-6 py-2.5 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-black border-4 border-vibe-pink shadow-[4px_4px_0px_#ec4899] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#ec4899] transition-all"
             >
-              Read Blogs
-              <ArrowDown className="w-4 h-4 text-slate-400 group-hover:translate-y-1 transition-transform" />
-            </Button>
+              📚 Cool Reads
+            </button>
+            <button
+              onClick={() => handleScroll('active-users')}
+              className="px-6 py-2.5 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-black border-4 border-vibe-sky shadow-[4px_4px_0px_#0ea5e9] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#0ea5e9] transition-all"
+            >
+              🐒 Top Monkeys
+            </button>
           </motion.div>
-
         </motion.div>
       </div>
     </section>

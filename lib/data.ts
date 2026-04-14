@@ -9,6 +9,8 @@ export interface User {
 export interface BlogPost {
   id: string;
   title: string;
+  snippet: string;
+  thumbnailUrl: string;
   author: User;
   views: number;
   slug: string;
@@ -32,10 +34,42 @@ export const DUMMY_USERS: User[] = [
 ];
 
 export const DUMMY_BLOGS: BlogPost[] = [
-  { id: 'b1', title: 'MIDDLE CLASS MELODIES!!', author: DUMMY_USERS[0], views: 15500, slug: 'middle-class-melodies' },
-  { id: 'b2', title: 'Safeguarding Your Data: The Importance of Wireless Encryption', author: DUMMY_USERS[1], views: 11500, slug: 'safeguarding-data' },
-  { id: 'b3', title: 'Firewall in Computer Network', author: DUMMY_USERS[2], views: 42401, slug: 'firewall-computer-network' },
-  { id: 'b4', title: 'Social Engineering Attacks', author: DUMMY_USERS[3], views: 11501, slug: 'social-engineering-attacks' },
+  {
+    id: 'b1',
+    title: 'MIDDLE CLASS MELODIES!!',
+    snippet: 'A heartfelt journey through the everyday struggles and simple joys that define the middle-class experience across generations.',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80',
+    author: DUMMY_USERS[0],
+    views: 15500,
+    slug: 'middle-class-melodies',
+  },
+  {
+    id: 'b2',
+    title: 'Safeguarding Your Data: The Importance of Wireless Encryption',
+    snippet: 'In a world of constant connectivity, understanding how encryption shields your sensitive data from prying eyes is no longer optional.',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80',
+    author: DUMMY_USERS[1],
+    views: 11500,
+    slug: 'safeguarding-data',
+  },
+  {
+    id: 'b3',
+    title: 'Firewall in Computer Network',
+    snippet: 'Firewalls are the gatekeepers of your network. Learn how they filter traffic and protect systems from unauthorized access.',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80',
+    author: DUMMY_USERS[2],
+    views: 42401,
+    slug: 'firewall-computer-network',
+  },
+  {
+    id: 'b4',
+    title: 'Social Engineering Attacks',
+    snippet: 'Hackers don\'t always break in — sometimes they just ask nicely. Explore the psychology behind social engineering and how to stay alert.',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800&q=80',
+    author: DUMMY_USERS[3],
+    views: 11501,
+    slug: 'social-engineering-attacks',
+  },
 ];
 
 export const DUMMY_QUESTIONS: QuestionPost[] = [
