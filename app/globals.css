@@ -101,11 +101,11 @@
 
   --radius: 1rem;
 
-  /* Student Friendly Colors */
-  --vibe-amber: oklch(85% 0.15 80);
-  --vibe-pink: oklch(75% 0.18 340);
-  --vibe-sky: oklch(75% 0.15 220);
-  --vibe-lime: oklch(85% 0.20 120);
+  /* Student Friendly Colors — muted */
+  --vibe-amber: oklch(72% 0.08 80);
+  --vibe-pink: oklch(62% 0.09 340);
+  --vibe-sky: oklch(62% 0.08 220);
+  --vibe-lime: oklch(72% 0.09 120);
 
   /* Sidebar */
   --sidebar: oklch(0.985 0 0);
